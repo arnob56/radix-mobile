@@ -3,6 +3,7 @@ import 'i18n/app_strings.dart';
 import 'screens/complement_screen.dart';
 import 'screens/converter_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/app_footer.dart';
 
 void main() {
   runApp(const RadixMobileApp());
@@ -54,20 +55,27 @@ class _RadixMobileAppState extends State<RadixMobileApp> {
             ),
           ],
         ),
-        body: _tabIndex == 0
-            ? ConverterScreen(
-                lang: _lang,
-                onInspectComplement: (decVal) {
-                  setState(() {
-                    _bridgedDecimal = decVal;
-                    _tabIndex = 1;
-                  });
-                },
-              )
-            : ComplementScreen(
-                lang: _lang,
-                initialDecimal: _bridgedDecimal,
-              ),
+        body: Column(
+          children: [
+            Expanded(
+              child: _tabIndex == 0
+                  ? ConverterScreen(
+                      lang: _lang,
+                      onInspectComplement: (decVal) {
+                        setState(() {
+                          _bridgedDecimal = decVal;
+                          _tabIndex = 1;
+                        });
+                      },
+                    )
+                  : ComplementScreen(
+                      lang: _lang,
+                      initialDecimal: _bridgedDecimal,
+                    ),
+            ),
+            const AppFooter(),
+          ],
+        ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _tabIndex,
           onDestinationSelected: (idx) => setState(() => _tabIndex = idx),

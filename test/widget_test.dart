@@ -38,5 +38,21 @@ void main() {
     await tester.tap(find.text('English'));
     await tester.pump();
     expect(find.text("1's & 2's Complement Calculator"), findsOneWidget);
+
+    // Footer shows Radix Lab 2027 and reveals developer details after 7 taps
+    final footer = find.text('Radix Lab 2027');
+    expect(footer, findsOneWidget);
+    for (var i = 0; i < 6; i++) {
+      await tester.tap(footer);
+      await tester.pump();
+    }
+    expect(find.text('Developed by Abrar Shahrier Arnab'), findsNothing);
+
+    await tester.tap(footer);
+    await tester.pumpAndSettle();
+    expect(find.text('Developed by Abrar Shahrier Arnab'), findsOneWidget);
+    expect(find.text('Software Engineer'), findsOneWidget);
+    expect(find.text('Built on 19th December'), findsOneWidget);
+    expect(find.text('Tech stack: Flutter and Dart'), findsOneWidget);
   });
 }
