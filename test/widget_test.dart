@@ -5,7 +5,7 @@ import 'package:radix_mobile/main.dart';
 void main() {
   testWidgets('RadixMobileApp converts 25.625, toggles Bangla, and opens 1s/2s Complement tab',
       (WidgetTester tester) async {
-    await tester.pumpWidget(const RadixMobileApp());
+    await tester.pumpWidget(const RadixMobileApp(enableAutoUpdateCheck: false));
 
     // Initial Base Converter shows 25.625 -> 11001.101, 31.5, 19.A
     expect(find.text('11001.101'), findsWidgets);

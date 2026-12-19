@@ -46,13 +46,21 @@ jobs:
           name: radix-lab-mobile-apk
           path: radix-lab-mobile.apk
 
+      - name: Read version from pubspec.yaml
+        id: version
+        run: |
+          RAW=$(grep '^version:' pubspec.yaml | awk '{print $2}')
+          SEMVER=${RAW%%+*}
+          echo "tag=v${SEMVER}" >> $GITHUB_OUTPUT
+          echo "semver=${SEMVER}" >> $GITHUB_OUTPUT
+
       - name: Publish GitHub Release with direct APK link
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: RadixLab Mobile v1.0.0 (Android APK)
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: RadixLab Mobile ${{ steps.version.outputs.tag }} (Android APK)
           body: |
-            ### RadixLab Mobile — Android APK
+            ### RadixLab Mobile ${{ steps.version.outputs.tag }} — Android APK
 
             **Direct Download:** Tap **`radix-lab-mobile.apk`** below to download and install on Android.
 
