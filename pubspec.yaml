@@ -1,0 +1,24 @@
+name: radix_mobile
+description: "RadixLab Mobile — Step-by-step number base converter (Binary, Octal, Decimal, Hexadecimal), MSB/LSB bit diagram, 1's & 2's complement, and exam shortcuts in English & Bangla."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: SutonnyOMJ
+      fonts:
+        - asset: assets/fonts/SutonnyOMJ.ttf
